@@ -10,6 +10,12 @@ Inspired by [pranjal-samaiya/animated-ASCII-portrait](https://github.com/pranjal
 
 ## Preview
 
+![Custom Text Portrait — Photo 3](screenshots/dipanroy-photo3.jpg)
+
+![Custom Text Portrait — Photo 2](screenshots/dipanroy-photo2.png)
+
+![Custom Text Portrait — Photo 1](screenshots/dipanroy-photo1.png)
+
 ![Living ASCII Studio UI](screenshots/studio-preview.png)
 
 ![Exported ASCII Portrait](screenshots/portrait-output.png)
