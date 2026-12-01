@@ -8,6 +8,12 @@ Turn any photo or webcam selfie into a **living, breathing portrait made of glow
 
 Inspired by [pranjal-samaiya/animated-ASCII-portrait](https://github.com/pranjal-samaiya/animated-ASCII-portrait) (originally by [@aiwithaarzoo](https://github.com/aiwithaarzoo/animated-ASCII-portrait)).
 
+## Preview
+
+![Living ASCII Studio UI](screenshots/studio-preview.png)
+
+![Exported ASCII Portrait](screenshots/portrait-output.png)
+
 ## Features
 
 - **100% Client-Side Privacy**: Photos and webcam snapshots are processed locally on your computer via `<canvas>` — nothing is uploaded to any server.
