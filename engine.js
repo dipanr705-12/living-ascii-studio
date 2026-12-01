@@ -814,6 +814,42 @@ window.AsciiEngineBootstrap = function AsciiEngineBootstrap() {
     capturePngDataUrl() {
       return canvas.toDataURL("image/png");
     },
+    captureTransparentPngDataUrl() {
+      if (!cells.length) return canvas.toDataURL("image/png");
+      const scale = 2;
+      const pad = 24;
+      const w = Math.max(200, Math.ceil(cols * cellW * scale + pad * 2));
+      const h = Math.max(200, Math.ceil(rows * cellH * scale + pad * 2));
+      const out = document.createElement("canvas");
+      out.width = w;
+      out.height = h;
+      const octx = out.getContext("2d");
+      octx.font = `bold ${cellH * 1.1 * scale}px ${FONT}`;
+      octx.textBaseline = "top";
+      for (const cell of cells) {
+        if (!cell.ch || cell.ch === " ") continue;
+        octx.fillStyle = cell.color;
+        octx.globalAlpha = cell.fade;
+        octx.fillText(cell.ch, pad + cell.c * cellW * scale, pad + cell.r * cellH * scale);
+      }
+      octx.globalAlpha = 1;
+      return out.toDataURL("image/png");
+    },
+    exportAsciiText() {
+      if (!grid.length) return "";
+      const lines = [];
+      for (let r = 0; r < rows; r++) {
+        let line = "";
+        for (let c = 0; c < cols; c++) {
+          const cell = grid[r][c];
+          line += cell && cell.ch ? cell.ch : " ";
+        }
+        lines.push(line.replace(/\s+$/, ""));
+      }
+      while (lines.length && !lines[0].trim()) lines.shift();
+      while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+      return lines.join("\n");
+    },
     getCanvas: () => canvas
   };
 
