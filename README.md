@@ -1,0 +1,14 @@
+# Living ASCII Studio
+
+Turn any photo or webcam selfie into a **living, breathing portrait made of glowing ASCII characters** — directly in your browser.
+
+Inspired by [pranjal-samaiya/animated-ASCII-portrait](https://github.com/pranjal-samaiya/animated-ASCII-portrait) (originally by [@aiwithaarzoo](https://github.com/aiwithaarzoo/animated-ASCII-portrait)).
+
+## Features
+
+- **100% Client-Side Privacy**: Photos and webcam snapshots are processed locally on your computer via `<canvas>` — nothing is uploaded to any server.
+- **Upload, Drag-and-Drop, or Webcam Selfie**: Instant loading with built-in 3-second camera timer.
+- **Pre-Calibrated Sample Portraits**: Try `Warm Studio`, `Cyber Neon`, and `Editorial` immediately.
+- **Interactive Calibration (`C`)**: Guided 3-click setup (left eye, right eye, chin) activates blinking and cursor-tracking gaze.
+- **Live Controls**: Switch themes (`Glow Color`, `Paper Ink`, `Matrix`, `Amber CRT`, `Cyber Neon`), character ramps, auto background cutout & sensitivity, detail density, bloom glow, hair wind, and contrast.
+- **Exports**: Download a **PNG snapshot (`S`)**, record a **5-second WebM clip**, or export a **standalone `.html` file** with your photo and settings baked in.
