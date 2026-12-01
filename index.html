@@ -64,6 +64,39 @@
         <span class="hide-sm">Set Eyes</span>
       </button>
 
+      <div class="dropdown-wrap">
+        <button id="btn-download-menu" class="pill download-pill" type="button" aria-expanded="false" title="Download your ASCII portrait">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Download</span>
+        </button>
+        <div id="download-menu" class="dropdown-menu" hidden>
+          <button class="menu-item" data-export="png" type="button">
+            <span>Picture (PNG)</span>
+            <span class="menu-sub">Full scene snapshot</span>
+          </button>
+          <button class="menu-item" data-export="png-transparent" type="button">
+            <span>Transparent PNG</span>
+            <span class="menu-sub">Portrait only, 2× HD</span>
+          </button>
+          <button class="menu-item" data-export="txt" type="button">
+            <span>ASCII Text (.txt)</span>
+            <span class="menu-sub">Plain characters</span>
+          </button>
+          <button class="menu-item" data-export="webm" type="button">
+            <span>Animated Video (5s)</span>
+            <span class="menu-sub">Moving WebM clip</span>
+          </button>
+          <button class="menu-item" data-export="html" type="button">
+            <span>Standalone HTML</span>
+            <span class="menu-sub">Interactive webpage</span>
+          </button>
+        </div>
+      </div>
+
       <button id="btn-toggle-panel" class="pill icon-only" type="button" title="Toggle Studio Controls">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <line x1="4" y1="21" x2="4" y2="14" /><line x1="4" y1="10" x2="4" y2="3" />
@@ -172,6 +205,8 @@
         <button id="btn-replay" class="action-btn" type="button" title="Replay decode reveal (R)">Replay <span class="kbd">R</span></button>
         <button id="btn-debug" class="action-btn" type="button" title="Show eye/face overlay (D)">Guides <span class="kbd">D</span></button>
         <button id="btn-save-png" class="action-btn" type="button" title="Download frame as PNG (S)">Save PNG <span class="kbd">S</span></button>
+        <button id="btn-save-transparent" class="action-btn" type="button" title="Download portrait with transparent background">Clear PNG</button>
+        <button id="btn-save-txt" class="action-btn" type="button" title="Download raw ASCII text (.txt)">Save .TXT</button>
         <button id="btn-record" class="action-btn" type="button" title="Record a 5-second WebM clip">Record 5s</button>
       </div>
       <button id="btn-export-html" class="export-wide" type="button">
