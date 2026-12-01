@@ -1,7 +1,12 @@
 # Living ASCII Studio
 
+[![Live Website](https://img.shields.io/badge/Live_Website-Open_Studio-00e5ff?style=for-the-badge&logo=googlechrome&logoColor=black)](https://dipanr705-12.github.io/living-ascii-studio/)
+
+**Try it live:** https://dipanr705-12.github.io/living-ascii-studio/
+
 Turn any photo or webcam selfie into a **living, breathing portrait made of glowing ASCII characters** — directly in your browser.
 
+Inspired by [pranjal-samaiya/animated-ASCII-portrait](https://github.com/pranjal-samaiya/animated-ASCII-portrait) (originally by [@aiwithaarzoo](https://github.com/aiwithaarzoo/animated-ASCII-portrait)).
 
 ## Features
 
