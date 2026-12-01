@@ -16,10 +16,6 @@ Inspired by [pranjal-samaiya/animated-ASCII-portrait](https://github.com/pranjal
 
 ![Custom Text Portrait — Photo 1](screenshots/dipanroy-photo1.png)
 
-![Living ASCII Studio UI](screenshots/studio-preview.png)
-
-![Exported ASCII Portrait](screenshots/portrait-output.png)
-
 ## Features
 
 - **100% Client-Side Privacy**: Photos and webcam snapshots are processed locally on your computer via `<canvas>` — nothing is uploaded to any server.
