@@ -185,39 +185,6 @@
       name: "Editorial",
       src: PORTRAIT_MONO,
       settings: baseGeometry(0.9, -0.1)
-    },
-    {
-      id: "photo-1",
-      name: "Photo 1",
-      src: "photos/portrait-1.jpg",
-      settings: {
-        eyes: [{ x: 0.49, y: 0.50, w: 0.05, h: 0.03 }],
-        face: { x: 0.57, y: 0.53, w: 0.16, h: 0.20 },
-        wind: { x: 1.0, y: -0.15 },
-        body: [[[0.50, 0.72], [1.0, 0.72], [1.0, 1.0], [0.50, 1.0]]]
-      }
-    },
-    {
-      id: "photo-2",
-      name: "Photo 2",
-      src: "photos/portrait-2.jpg",
-      settings: {
-        eyes: [{ x: 0.42, y: 0.25, w: 0.06, h: 0.04 }],
-        face: { x: 0.49, y: 0.28, w: 0.16, h: 0.18 },
-        wind: { x: 1.0, y: -0.10 },
-        body: [[[0.22, 0.48], [0.88, 0.48], [0.92, 1.0], [0.20, 1.0]]]
-      }
-    },
-    {
-      id: "photo-3",
-      name: "Photo 3",
-      src: "photos/portrait-3.jpg",
-      settings: {
-        eyes: [{ x: 0.59, y: 0.23, w: 0.06, h: 0.03 }],
-        face: { x: 0.52, y: 0.25, w: 0.17, h: 0.18 },
-        wind: { x: -1.0, y: -0.15 },
-        body: [[[0.15, 0.46], [0.76, 0.46], [0.80, 1.0], [0.12, 1.0]]]
-      }
     }
   ];
 })();
