@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Living ASCII Studio — Turn Any Photo Into Living ASCII Art</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="dark">
+  <!-- Main full-viewport animated canvas -->
+  <canvas id="portrait" aria-label="Interactive animated ASCII portrait canvas"></canvas>
+
+  <!-- Drag & drop full-screen overlay -->
+  <div id="drop-overlay" class="drop-overlay" hidden>
+    <div class="drop-box">
+      <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="17 8 12 3 7 8" />
+        <line x1="12" y1="3" x2="12" y2="15" />
+      </svg>
+      <h2>Drop your photo here</h2>
+      <p>Processed 100% locally in your browser — nothing is uploaded</p>
+    </div>
+  </div>
+
+  <!-- Top floating brand & quick action header -->
+  <header id="topbar" class="topbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <div>
+        <div class="brand-title">LIVING ASCII STUDIO</div>
+        <div class="brand-sub">Upload any photo · 100% client-side</div>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <label class="pill primary" title="Upload an image from your device">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="17 8 12 3 7 8" />
+          <line x1="12" y1="3" x2="12" y2="15" />
+        </svg>
+        <span>Upload Photo</span>
+        <input id="file-input" type="file" accept="image/*" hidden />
+      </label>
+
+      <button id="btn-webcam" class="pill" type="button" title="Take a selfie with your webcam">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+          <circle cx="12" cy="13" r="4" />
+        </svg>
+        <span class="hide-sm">Camera</span>
+      </button>
+
+      <button id="btn-calibrate" class="pill" type="button" title="Mark eyes and chin for blinking and eye tracking (C)">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="2" />
+          <line x1="12" y1="1" x2="12" y2="5" />
+          <line x1="12" y1="19" x2="12" y2="23" />
+          <line x1="1" y1="12" x2="5" y2="12" />
+          <line x1="19" y1="12" x2="23" y2="12" />
+        </svg>
+        <span class="hide-sm">Set Eyes</span>
+      </button>
+
+      <button id="btn-toggle-panel" class="pill icon-only" type="button" title="Toggle Studio Controls">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="4" y1="21" x2="4" y2="14" /><line x1="4" y1="10" x2="4" y2="3" />
+          <line x1="12" y1="21" x2="12" y2="12" /><line x1="12" y1="8" x2="12" y2="3" />
+          <line x1="20" y1="21" x2="20" y2="16" /><line x1="20" y1="12" x2="20" y2="3" />
+          <line x1="1" y1="14" x2="7" y2="14" /><line x1="9" y1="8" x2="15" y2="8" />
+          <line x1="17" y1="16" x2="23" y2="16" />
+        </svg>
+      </button>
+
+      <button id="btn-zen" class="pill icon-only" type="button" title="Hide UI for full-screen view (H)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Zen restore button when UI is hidden -->
+  <button id="btn-exit-zen" class="exit-zen" type="button" hidden title="Show Studio UI (H)">
+    Show Controls (H)
+  </button>
+
+  <!-- Calibration step guide banner -->
+  <div id="calib-bar" class="calib-bar" hidden>
+    <div class="calib-steps">
+      <span class="calib-step" data-step="0">1. Left Eye</span>
+      <span class="calib-sep">→</span>
+      <span class="calib-step" data-step="1">2. Right Eye</span>
+      <span class="calib-sep">→</span>
+      <span class="calib-step" data-step="2">3. Chin</span>
+    </div>
+    <div id="calib-instruction" class="calib-instruction">Click the centre of the left eye</div>
+    <button id="btn-calib-cancel" class="pill small" type="button">Cancel (Esc)</button>
+  </div>
+
+  <!-- Studio Control Panel -->
+  <aside id="studio-panel" class="studio-panel">
+    <div class="panel-section">
+      <div class="section-label">Sample Portraits</div>
+      <div id="sample-list" class="chip-row"></div>
+    </div>
+
+    <div class="panel-section">
+      <div class="section-label">Color &amp; Theme <span class="kbd">T</span></div>
+      <div class="chip-row" id="theme-chips">
+        <button class="chip active" data-theme="dark" type="button">Glow Color</button>
+        <button class="chip" data-theme="paper" type="button">Paper Ink</button>
+        <button class="chip" data-theme="matrix" type="button">Matrix</button>
+        <button class="chip" data-theme="amber" type="button">Amber CRT</button>
+        <button class="chip" data-theme="cyber" type="button">Cyber Neon</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="section-label">Character Ramp</div>
+      <div class="chip-row" id="ramp-chips">
+        <button class="chip active" data-ramp="classic" type="button">Classic</button>
+        <button class="chip" data-ramp="dense" type="button">Dense</button>
+        <button class="chip" data-ramp="binary" type="button">0 / 1</button>
+        <button class="chip" data-ramp="minimal" type="button">Dots</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="section-label">Background Cutout</div>
+      <div class="chip-row" id="bg-chips">
+        <button class="chip active" data-bg="auto" type="button" title="Flood-fills light/transparent edges">Auto Cutout</button>
+        <button class="chip" data-bg="full" type="button" title="Keep the entire photo including dark backgrounds">Full Frame</button>
+      </div>
+      <div id="bg-thresh-wrap" class="slider-row">
+        <label for="sl-bg-thresh">Cutout Sensitivity</label>
+        <span id="val-bg-thresh" class="slider-val">80%</span>
+        <input id="sl-bg-thresh" type="range" min="50" max="96" value="80" />
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="section-label">Fine-Tune Portrait</div>
+      <div class="slider-row">
+        <label for="sl-size">Detail Density</label>
+        <span id="val-size" class="slider-val">9.5px</span>
+        <input id="sl-size" type="range" min="6" max="15" step="0.5" value="9.5" />
+      </div>
+      <div class="slider-row">
+        <label for="sl-glow">Bloom Glow</label>
+        <span id="val-glow" class="slider-val">60%</span>
+        <input id="sl-glow" type="range" min="0" max="100" value="60" />
+      </div>
+      <div class="slider-row">
+        <label for="sl-wind">Hair Wind</label>
+        <span id="val-wind" class="slider-val">1.0×</span>
+        <input id="sl-wind" type="range" min="-2" max="2" step="0.2" value="1" />
+      </div>
+      <div class="slider-row">
+        <label for="sl-contrast">Contrast</label>
+        <span id="val-contrast" class="slider-val">1.6</span>
+        <input id="sl-contrast" type="range" min="0.6" max="2.6" step="0.1" value="1.6" />
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <div class="section-label">Scene &amp; Export</div>
+      <div class="action-grid">
+        <button id="btn-replay" class="action-btn" type="button" title="Replay decode reveal (R)">Replay <span class="kbd">R</span></button>
+        <button id="btn-debug" class="action-btn" type="button" title="Show eye/face overlay (D)">Guides <span class="kbd">D</span></button>
+        <button id="btn-save-png" class="action-btn" type="button" title="Download frame as PNG (S)">Save PNG <span class="kbd">S</span></button>
+        <button id="btn-record" class="action-btn" type="button" title="Record a 5-second WebM clip">Record 5s</button>
+      </div>
+      <button id="btn-export-html" class="export-wide" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="12" y1="18" x2="12" y2="12" />
+          <polyline points="9 15 12 18 15 15" />
+        </svg>
+        Download Standalone HTML
+      </button>
+      <p class="panel-hint">Move cursor to guide gaze &amp; ripples · Click anywhere for shockwave</p>
+    </div>
+  </aside>
+
+  <!-- Webcam Modal -->
+  <div id="webcam-modal" class="modal" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Capture Portrait</h3>
+        <button id="btn-cam-close" class="pill small" type="button">Close</button>
+      </div>
+      <div class="video-wrap">
+        <video id="webcam-video" autoplay playsinline muted></video>
+        <div class="face-guide" aria-hidden="true"></div>
+        <div id="cam-countdown" class="cam-countdown" hidden>3</div>
+      </div>
+      <div class="modal-footer">
+        <span class="modal-tip">Position your face inside the oval with even lighting</span>
+        <div class="modal-btns">
+          <button id="btn-cam-timer" class="pill" type="button">3s Timer</button>
+          <button id="btn-cam-snap" class="pill primary" type="button">Capture Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="samples.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
