@@ -25,6 +25,9 @@
     sampleList: document.getElementById("sample-list"),
     themeChips: document.getElementById("theme-chips"),
     rampChips: document.getElementById("ramp-chips"),
+    customRampWrap: document.getElementById("custom-ramp-wrap"),
+    inCustomChars: document.getElementById("in-custom-chars"),
+    customModeChips: document.getElementById("custom-mode-chips"),
     bgChips: document.getElementById("bg-chips"),
     bgThreshWrap: document.getElementById("bg-thresh-wrap"),
     slBgThresh: document.getElementById("sl-bg-thresh"),
@@ -301,7 +304,21 @@
     if (!btn) return;
     const rampKey = btn.dataset.ramp;
     setActiveChip(el.rampChips, "ramp", rampKey);
+    el.customRampWrap.hidden = rampKey !== "custom";
     engine.setConfig({ rampKey }, false);
+    if (rampKey === "custom") el.inCustomChars.focus();
+  });
+
+  el.inCustomChars.addEventListener("input", () => {
+    engine.setConfig({ customChars: el.inCustomChars.value || "0123456789" }, false);
+  });
+
+  el.customModeChips.addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip");
+    if (!btn) return;
+    const customMode = btn.dataset.cmode;
+    setActiveChip(el.customModeChips, "cmode", customMode);
+    engine.setConfig({ customMode }, false);
   });
 
   el.bgChips.addEventListener("click", (e) => {
@@ -509,6 +526,8 @@
   const THEME_ORDER = ["dark", "paper", "matrix", "amber", "cyber"];
   window.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
     const k = e.key.toLowerCase();
     if (k === "escape") {
       setDownloadMenu(false);
