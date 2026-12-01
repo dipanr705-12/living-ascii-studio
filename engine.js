@@ -27,7 +27,9 @@ window.AsciiEngineBootstrap = function AsciiEngineBootstrap() {
 
   const config = {
     theme: "dark",       // "dark" | "paper" | "matrix" | "amber" | "cyber"
-    rampKey: "classic",
+    rampKey: "classic",  // "classic" | "dense" | "binary" | "minimal" | "custom"
+    customChars: "0123456789",
+    customMode: "pattern", // "pattern" | "ramp"
     bgMode: "auto",      // "auto" | "full"
     bgThreshold: 0.80,   // 0.50 .. 0.96
     charSize: 9.5,
@@ -351,14 +353,23 @@ window.AsciiEngineBootstrap = function AsciiEngineBootstrap() {
   function applyTheme() {
     const t = config.theme;
     document.body.dataset.theme = t;
-    const ramp = RAMPS[config.rampKey] || RAMPS.classic;
+    const isCustom = config.rampKey === "custom";
+    const customStr = (config.customChars && config.customChars.length > 0) ? config.customChars : "0123456789";
+    const customRamp = customStr.startsWith(" ") ? customStr : "  " + customStr;
+    const ramp = isCustom ? customRamp : (RAMPS[config.rampKey] || RAMPS.classic);
 
     for (const cell of cells) {
       const { lum, R, G, B } = cell;
       const n = clamp(((t === "paper" ? 1 - lum : lum) - 0.04) / 0.92, 0, 1);
       const ink = (0.2 + 0.8 * Math.pow(n, 0.85)) * (0.45 + 0.55 * cell.fade);
       cell.ink = ink;
-      cell.ch = cell.wisp || ramp[clamp(Math.round(ink * (ramp.length - 1)), 0, ramp.length - 1)];
+      if (cell.wisp) {
+        cell.ch = cell.wisp;
+      } else if (isCustom && config.customMode === "pattern") {
+        cell.ch = ink < 0.14 ? " " : customStr[cell.c % customStr.length];
+      } else {
+        cell.ch = ramp[clamp(Math.round(ink * (ramp.length - 1)), 0, ramp.length - 1)];
+      }
 
       if (t === "matrix") {
         const g = clamp(55 + ink * 200, 0, 255) | 0;
