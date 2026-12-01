@@ -329,6 +329,34 @@ body[data-theme="paper"] .dropdown-menu {
   font-size: 12px;
 }
 
+.custom-ramp-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 2px;
+}
+.custom-ramp-wrap[hidden] { display: none; }
+
+.text-input {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+body[data-theme="paper"] .text-input {
+  background: rgba(0, 0, 0, 0.04);
+}
+.text-input:focus {
+  border-color: var(--accent);
+}
+
 .slider-row input[type="range"] {
   grid-column: 1 / -1;
   width: 100%;
