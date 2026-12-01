@@ -159,6 +159,14 @@
         <button class="chip" data-ramp="dense" type="button">Dense</button>
         <button class="chip" data-ramp="binary" type="button">0 / 1</button>
         <button class="chip" data-ramp="minimal" type="button">Dots</button>
+        <button class="chip" data-ramp="custom" type="button">Custom</button>
+      </div>
+      <div id="custom-ramp-wrap" class="custom-ramp-wrap" hidden>
+        <input id="in-custom-chars" class="text-input" type="text" maxlength="64" placeholder="Type name, text, or numbers..." value="0123456789" />
+        <div class="chip-row" id="custom-mode-chips">
+          <button class="chip active" data-cmode="pattern" type="button" title="Repeat your text or numbers across the portrait">Repeat Text</button>
+          <button class="chip" data-cmode="ramp" type="button" title="Map brightness from first to last character">Light → Dark</button>
+        </div>
       </div>
     </div>
 
