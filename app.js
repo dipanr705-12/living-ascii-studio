@@ -40,8 +40,12 @@
     btnReplay: document.getElementById("btn-replay"),
     btnDebug: document.getElementById("btn-debug"),
     btnSavePng: document.getElementById("btn-save-png"),
+    btnSaveTransparent: document.getElementById("btn-save-transparent"),
+    btnSaveTxt: document.getElementById("btn-save-txt"),
     btnRecord: document.getElementById("btn-record"),
     btnExportHtml: document.getElementById("btn-export-html"),
+    btnDownloadMenu: document.getElementById("btn-download-menu"),
+    downloadMenu: document.getElementById("download-menu"),
     btnWebcam: document.getElementById("btn-webcam"),
     webcamModal: document.getElementById("webcam-modal"),
     webcamVideo: document.getElementById("webcam-video"),
@@ -347,14 +351,40 @@
     el.btnDebug.classList.toggle("active", active);
   });
 
-  function savePng() {
+  function triggerDownload(href, filename, revokeAfterMs = 0) {
     const a = document.createElement("a");
-    a.download = "living-ascii-portrait.png";
-    a.href = engine.capturePngDataUrl();
+    a.download = filename;
+    a.href = href;
+    document.body.appendChild(a);
     a.click();
-    showToast("Saved PNG snapshot!");
+    a.remove();
+    if (revokeAfterMs > 0) setTimeout(() => URL.revokeObjectURL(href), revokeAfterMs);
   }
+
+  function savePng() {
+    triggerDownload(engine.capturePngDataUrl(), "living-ascii-portrait.png");
+    showToast("Downloaded PNG picture!");
+  }
+
+  function saveTransparentPng() {
+    triggerDownload(engine.captureTransparentPngDataUrl(), "living-ascii-portrait-transparent.png");
+    showToast("Downloaded transparent 2× HD PNG!");
+  }
+
+  function saveAsciiTxt() {
+    const text = engine.exportAsciiText();
+    if (!text) {
+      showToast("Portrait is still loading.");
+      return;
+    }
+    const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
+    triggerDownload(url, "living-ascii-portrait.txt", 5000);
+    showToast("Downloaded ASCII text (.txt)!");
+  }
+
   el.btnSavePng.addEventListener("click", savePng);
+  el.btnSaveTransparent.addEventListener("click", saveTransparentPng);
+  el.btnSaveTxt.addEventListener("click", saveAsciiTxt);
 
   function recordClip() {
     if (isRecording) return;
@@ -389,11 +419,7 @@
       el.btnRecord.textContent = "Record 5s";
       const blob = new Blob(chunks, { type: mimeType || "video/webm" });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.download = "living-ascii-portrait.webm";
-      a.href = url;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      triggerDownload(url, "living-ascii-portrait.webm", 5000);
       showToast("Downloaded 5-second WebM video!");
     };
 
@@ -445,14 +471,39 @@
 </html>`;
     const blob = new Blob([html], { type: "text/html" });
     const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.download = "my-living-ascii-portrait.html";
-    a.href = url;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    triggerDownload(url, "my-living-ascii-portrait.html", 5000);
     showToast("Downloaded standalone HTML! Double-click it anywhere to run.");
   }
   el.btnExportHtml.addEventListener("click", downloadStandaloneHtml);
+
+  // ---------- Top Bar Download Dropdown ----------
+  function setDownloadMenu(open) {
+    el.downloadMenu.hidden = !open;
+    el.btnDownloadMenu.setAttribute("aria-expanded", String(open));
+  }
+
+  el.btnDownloadMenu.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setDownloadMenu(el.downloadMenu.hidden);
+  });
+
+  el.downloadMenu.addEventListener("click", (e) => {
+    const item = e.target.closest(".menu-item");
+    if (!item) return;
+    setDownloadMenu(false);
+    const kind = item.dataset.export;
+    if (kind === "png") savePng();
+    else if (kind === "png-transparent") saveTransparentPng();
+    else if (kind === "txt") saveAsciiTxt();
+    else if (kind === "webm") recordClip();
+    else if (kind === "html") downloadStandaloneHtml();
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!el.downloadMenu.hidden && !e.target.closest(".dropdown-wrap")) {
+      setDownloadMenu(false);
+    }
+  });
 
   // ---------- Keyboard Shortcuts ----------
   const THEME_ORDER = ["dark", "paper", "matrix", "amber", "cyber"];
@@ -460,6 +511,7 @@
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const k = e.key.toLowerCase();
     if (k === "escape") {
+      setDownloadMenu(false);
       if (!el.webcamModal.hidden) closeWebcam();
       else cancelCalibrationUI();
       return;
