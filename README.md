@@ -6,7 +6,6 @@
 
 Turn any photo or webcam selfie into a **living, breathing portrait made of glowing ASCII characters** — directly in your browser.
 
-Inspired by [pranjal-samaiya/animated-ASCII-portrait](https://github.com/pranjal-samaiya/animated-ASCII-portrait) (originally by [@aiwithaarzoo](https://github.com/aiwithaarzoo/animated-ASCII-portrait)).
 
 ## Preview
 
