@@ -26,7 +26,7 @@ window.AsciiEngineBootstrap = function AsciiEngineBootstrap() {
   const ctx = canvas.getContext("2d");
 
   const config = {
-    theme: "dark",       // "dark" | "paper" | "matrix" | "amber" | "cyber"
+    theme: "dark",       // "dark" | "paper" | "matrix" | "amber" | "cyber" | "editorial"
     rampKey: "classic",  // "classic" | "dense" | "binary" | "minimal" | "custom"
     customChars: "0123456789",
     customMode: "pattern", // "pattern" | "ramp"
@@ -387,6 +387,12 @@ window.AsciiEngineBootstrap = function AsciiEngineBootstrap() {
         const g = clamp((235 - blend * 160) * (0.45 + 0.55 * ink), 0, 255) | 0;
         const b = clamp((255 - blend * 30) * (0.55 + 0.45 * ink), 0, 255) | 0;
         cell.color = `rgb(${r},${g},${b})`;
+      } else if (t === "editorial") {
+        const v = clamp(52 + ink * 203, 0, 255) | 0;
+        const r = v;
+        const g = clamp(v * 0.985, 0, 255) | 0;
+        const b = clamp(v * 0.96, 0, 255) | 0;
+        cell.color = `rgb(${r},${g},${b})`;
       } else {
         const grey = (R + G + B) / 3, sat = 1.35;
         let r = grey + (R - grey) * sat;
@@ -452,6 +458,7 @@ window.AsciiEngineBootstrap = function AsciiEngineBootstrap() {
     if (config.theme === "matrix") ctx.fillStyle = "rgb(45, 190, 95)";
     else if (config.theme === "amber") ctx.fillStyle = "rgb(215, 140, 45)";
     else if (config.theme === "cyber") ctx.fillStyle = "rgb(90, 210, 240)";
+    else if (config.theme === "editorial") ctx.fillStyle = "rgb(185, 180, 173)";
     else ctx.fillStyle = isPaper ? "rgb(90,90,90)" : "rgb(200,200,200)";
 
     const tm = t * motion;

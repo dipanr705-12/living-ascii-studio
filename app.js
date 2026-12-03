@@ -64,6 +64,7 @@
   let countdownTimer = null;
   let isRecording = false;
   let zenMode = false;
+  let hasUserPhoto = false;
 
   const CALIB_TEXT = [
     "Click the centre of the LEFT eye on screen",
@@ -121,7 +122,14 @@
       btn.addEventListener("click", () => {
         setActiveChip(el.sampleList, "sample", sample.id);
         cancelCalibrationUI();
-        engine.loadImage(sample.src, sample.settings);
+        const theme = sample.theme || "dark";
+        setActiveChip(el.themeChips, "theme", theme);
+        if (hasUserPhoto) {
+          engine.setConfig({ theme }, false);
+        } else {
+          engine.setConfig({ theme }, false);
+          engine.loadImage(sample.src, sample.settings);
+        }
       });
       el.sampleList.appendChild(btn);
     });
@@ -129,6 +137,7 @@
 
   // ---------- File Upload & Drag-and-Drop ----------
   function loadUserDataUrl(dataUrl) {
+    hasUserPhoto = true;
     setActiveChip(el.sampleList, "sample", "__none__");
     cancelCalibrationUI();
     const defaultSettings = {
@@ -523,7 +532,7 @@
   });
 
   // ---------- Keyboard Shortcuts ----------
-  const THEME_ORDER = ["dark", "paper", "matrix", "amber", "cyber"];
+  const THEME_ORDER = ["dark", "paper", "matrix", "amber", "cyber", "editorial"];
   window.addEventListener("keydown", (e) => {
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     const tag = e.target && e.target.tagName;

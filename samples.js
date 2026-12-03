@@ -171,18 +171,21 @@
     {
       id: "aria",
       name: "Warm Studio",
+      theme: "dark",
       src: PORTRAIT_ARIA,
       settings: baseGeometry(1.0, -0.15)
     },
     {
       id: "cyber",
       name: "Cyber Neon",
+      theme: "cyber",
       src: PORTRAIT_CYBER,
       settings: baseGeometry(-1.0, -0.1)
     },
     {
       id: "mono",
       name: "Editorial",
+      theme: "editorial",
       src: PORTRAIT_MONO,
       settings: baseGeometry(0.9, -0.1)
     }
